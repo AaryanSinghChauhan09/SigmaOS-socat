@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# sigmaos-socat — socat relay/redirect helper for SigmaOS.
+# File/pipe/TCP/UDP/TTY relays, port forwarding, and exec bridges.
+# Inspired by socat(1), netcat, and systemd socket activation.
+#
+# Commands:
+#   sigmaos-socat listen TCP-L:PORT EXEC:CMD   TCP->exec relay
+#   sigmaos-socat listen TCP-L:PORT FILE:/path TCP->file append
+#   sigmaos-socat listen UDP-L:PORT TCP:HOST:PORT  UDP->TCP forward
+#   sigmaos-socat pipe FILE1 FILE2              Bidirectional file relay
+#   sigmaos-socat info                           socat version/capabilities
+#   -h, --help                                   Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 socat missing.
+
+set -u
+PROG="sigmaos-socat"
+SOCAT="${SIGMAOS_SOCAT:-socat}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  listen TCP-L:PORT EXEC:CMD        TCP listener piping to command
+  listen TCP-L:PORT FILE:PATH       TCP listener appending to file
+  listen UDP-L:PORT TCP:H:P         UDP listener forwarding to TCP
+  pipe FILE1 FILE2                  Bidirectional file relay
+  info                              socat version
+  -h, --help                        Show this help
+EOF
+}
+
+have_socat() {
+    command -v "$SOCAT" >/dev/null 2>&1 || {
+        echo "$PROG: socat not installed (sudo pacman -S socat)" >&2; return 2; }
+}
+
+cmd_listen() {
+    have_socat || return 2
+    local bind="${1:-}" target="${2:-}"
+    [[ -n "$bind" && -n "$target" ]] || {
+        echo "Usage: $PROG listen TCP-L:PORT EXEC:CMD | FILE:PATH | UDP-L:PORT TCP:H:P" >&2; return 1; }
+    exec "$SOCAT" "$bind" "$target"
+}
+
+cmd_pipe() {
+    have_socat || return 2
+    local a="${1:-}" b="${2:-}"
+    [[ -n "$a" && -n "$b" ]] || { echo "Usage: $PROG pipe FILE1 FILE2" >&2; return 1; }
+    exec "$SOCAT" "FILE:$a" "FILE:$b"
+}
+
+cmd_info() {
+    have_socat || return 2
+    "$SOCAT" -V 2>&1 | head -10
+}
+
+case "${1:-}" in
+    listen) shift; cmd_listen "$@" ;;
+    pipe)   shift; cmd_pipe "$@" ;;
+    info)   cmd_info ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")     usage >&2; exit 1 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
