@@ -1,6 +1,6 @@
 ---
 name: sigmaos-socat-maintenance
-description: Maintain SigmaOS-socat (sigmaos): socat relay helper — TCP/UDP/exec/file/pipe relays.
+description: "Maintain SigmaOS-socat (sigmaos): socat relay helper — TCP/UDP/exec/file/pipe relays."
 ---
 
 # SigmaOS-socat Maintenance & Parity Skill
