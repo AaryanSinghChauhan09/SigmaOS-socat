@@ -1,12 +1,8 @@
 # Changelog
 
-All notable changes to `SigmaOS-socat` are documented in this file.
+## Unreleased
 
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
+### Changed
 
-## [Unreleased]
-
-### Added
-
-- Initial SigmaOS component implementation: socat relay helper — TCP/UDP/exec/file/pipe relays.
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `eed39ed`)
+- Initial component: SigmaOS-socat (2026-12-06, `54f08d4`)
