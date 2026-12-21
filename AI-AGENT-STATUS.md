@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-socat
 - **Description:** socat relay helper — TCP/UDP/exec/file/pipe relays.
-- **Implementation:** shell tool(s): `sigmaos-socat`
+- **Implementation:** 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-socat`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: fix build/test gates in wiki staging and agent rules (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
