@@ -4,7 +4,7 @@ socat relay helper — TCP/UDP/exec/file/pipe relays.
 
 ## Overview
 
-`SigmaOS-socat` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-socat` — socat relay helper — TCP/UDP/exec/file/pipe relays. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
